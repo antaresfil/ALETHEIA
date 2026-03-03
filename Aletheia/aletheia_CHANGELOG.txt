@@ -1,0 +1,34 @@
+ALETHEIA — Changelog
+====================
+
+Version 1.0.1 (2025)
+---------------------
+FIX  VerifyAuthenticode_Click: moved to async/await + Task.Run.
+     X509Chain.Build() performs online CRL/OCSP revocation checks that
+     could block the UI thread for several seconds. The entire certificate
+     load, chain build, and expiry check now run on a background thread.
+     The "Verifica" button is disabled during the operation to prevent
+     double-clicks.
+
+FIX  VerifyPgp_Click: moved to async/await + Task.Run.
+     PGP signature loading, key ring parsing, and cryptographic verification
+     were all executing synchronously on the UI thread. The core logic has
+     been extracted into a static RunPgpVerify() method that runs on a
+     background thread via Task.Run. The "Verify PGP" button is disabled
+     during the operation to prevent double-clicks.
+
+ADD  LICENSE.txt  (MIT, 2025 Massimo Parisi)
+ADD  README.txt   (build instructions, usage, security notes)
+ADD  CHANGELOG.txt (this file)
+
+
+Version 1.0.0 (2025)
+---------------------
+Initial release.
+- SHA-256 / SHA-512 / SHA-1 hash computation (async, background thread)
+- Authenticode / X.509 signature verification
+- PGP detached signature verification via BouncyCastle 2.4.0
+- Drag & drop file loading
+- Full report export (.txt with timestamp)
+- Lightweight hash-only export
+- SHA-1 and MD5 algorithm warning banners

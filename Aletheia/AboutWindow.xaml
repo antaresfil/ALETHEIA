@@ -1,0 +1,199 @@
+<Window x:Class="Aletheia.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About Aletheia"
+        Icon="Aletheia3.ico"
+        Width="370" Height="340"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#C8CDD2" Offset="0"/>
+            <GradientStop Color="#C0C5CA" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="BrushTitleBg" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#B0B8C0" Offset="0"/>
+            <GradientStop Color="#B8C0C8" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BrushLogoIcon" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E87020" Offset="0"/>
+            <GradientStop Color="#C04010" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BrushCloseBg" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#E85020CC" Offset="0"/>
+            <GradientStop Color="#E85020" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BrushAccentBg" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F09040" Offset="0"/>
+            <GradientStop Color="#D06020" Offset="1"/>
+        </LinearGradientBrush>
+
+        <ControlTemplate x:Key="TitleBtnTpl" TargetType="Button">
+            <Border x:Name="bd"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1" CornerRadius="3">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="bd" Property="Opacity" Value="0.7"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="OkBtn" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource BrushAccentBg}"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="#A04010" BorderThickness="1" CornerRadius="2"
+                                Padding="12,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="#A8B0B8" BorderThickness="2" CornerRadius="6">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title bar -->
+            <Border Grid.Row="0"
+                    Background="{StaticResource BrushTitleBg}"
+                    BorderBrush="#A8B0B8" BorderThickness="0,0,0,2"
+                    CornerRadius="4,4,0,0">
+                <DockPanel Margin="12,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Left">
+                        <Border Width="20" Height="20" CornerRadius="4"
+                                Background="Transparent"
+                                BorderBrush="#9AA0A8" BorderThickness="1"
+                                Margin="0,0,8,0"
+                                ClipToBounds="True">
+                            <Image Source="Aletheia3.png" Stretch="Uniform"/>
+                        </Border>
+                        <TextBlock Text="About Aletheia"
+                                   FontFamily="Segoe UI" FontSize="13" FontWeight="Bold"
+                                   Foreground="#1A1E22" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                                HorizontalAlignment="Right" DockPanel.Dock="Right">
+                        <Button Width="26" Height="20" Cursor="Hand"
+                                Background="{StaticResource BrushCloseBg}"
+                                BorderBrush="#E8502088"
+                                Template="{StaticResource TitleBtnTpl}"
+                                Click="Close_Click">
+                            <TextBlock Text="✕" Foreground="White" FontSize="11"
+                                       VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Content -->
+            <StackPanel Grid.Row="1" Margin="22,16,22,16">
+
+                <!-- Logo + nome + versione -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <Border Width="42" Height="42" CornerRadius="8"
+                            Background="Transparent"
+                            BorderBrush="#9AA0A8" BorderThickness="1"
+                            Margin="0,0,14,0"
+                            ClipToBounds="True">
+                        <Image Source="Aletheia3.png" Stretch="Uniform"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="ALETHEIA"
+                                   FontFamily="Segoe UI" FontSize="17" FontWeight="Bold"
+                                   Foreground="#1A1E22"/>
+                        <TextBlock Text="Version 1.0.1"
+                                   FontFamily="Segoe UI" FontSize="10"
+                                   Foreground="#607080" Margin="0,1,0,0"/>
+                        <TextBlock Text="File Integrity Verification"
+                                   FontFamily="Segoe UI" FontSize="10"
+                                   Foreground="#8090A0" Margin="0,1,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Divider -->
+                <Border Height="1" Background="#9AA0A8" Margin="0,0,0,10" Opacity="0.4"/>
+
+                <!-- Autore -->
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock FontFamily="Segoe UI" FontSize="11" Foreground="#2A3040">
+                        <Run Text="by "/>
+                        <Run Text="Massimo Parisi" FontWeight="SemiBold"/>
+                        <Run Text="  (Antaresfil)"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Divider -->
+                <Border Height="1" Background="#9AA0A8" Margin="0,0,0,10" Opacity="0.4"/>
+
+                <!-- Feature list -->
+                <TextBlock FontFamily="Segoe UI" FontSize="11" Foreground="#2A3040" LineHeight="19">
+                    <Run Text="•  Hash SHA-256 / SHA-512 / SHA-1"/>
+                    <LineBreak/>
+                    <Run Text="•  Verifica firma Authenticode (X.509)"/>
+                    <LineBreak/>
+                    <Run Text="•  Verifica firma PGP (BouncyCastle)"/>
+                    <LineBreak/>
+                    <Run Text="•  Export report .txt con timestamp"/>
+                </TextBlock>
+
+            </StackPanel>
+
+            <!-- Footer con OK -->
+            <Border Grid.Row="2"
+                    BorderBrush="#A8B0B8" BorderThickness="0,1,0,0"
+                    Background="#B8BFC6">
+                <DockPanel Margin="22,0">
+    <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+        <TextBlock Text="© 2026 Massimo Parisi — MIT License"
+                   FontFamily="Segoe UI" FontSize="10"
+                   Foreground="#5A6878"/>
+        <TextBlock Text="xilomen@gmail.com"
+                   FontFamily="Segoe UI" FontSize="10"
+                   Foreground="#5A6878"/>
+    </StackPanel>
+    <Button Content="OK"
+            Style="{StaticResource OkBtn}"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            DockPanel.Dock="Right"
+            Click="Close_Click"/>
+</DockPanel>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>
