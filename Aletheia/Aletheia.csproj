@@ -9,6 +9,10 @@
     <AssemblyName>Aletheia</AssemblyName>
     <RootNamespace>Aletheia</RootNamespace>
     <ApplicationIcon>Aletheia3.ico</ApplicationIcon>
+
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
